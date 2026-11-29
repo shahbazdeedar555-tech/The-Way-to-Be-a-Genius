@@ -385,3 +385,197 @@ footer p {
     margin: 15px auto;
     border-radius: 12px;
 }
+
+
+/* =====================================
+   REFINED DICTIONARY DISPLAY
+   THE WAY TO BE A GENIUS
+===================================== */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+nav a {
+    border-radius: 6px;
+}
+
+nav a:focus-visible,
+button:focus-visible,
+.search-box input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#results {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.word-entry {
+    position: relative;
+    overflow-wrap: anywhere;
+    padding: 22px 24px;
+    margin: 22px 0;
+    border: 1px solid #e8e1d3;
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #fbfaf6);
+    box-shadow: 0 5px 18px rgba(23, 63, 53, 0.07);
+}
+
+.word-entry h3 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 13px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.word-entry .word-number {
+    color: #98743a;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.word-entry .pronunciation {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #edf3ef;
+    color: #245c4b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.word-entry > p:nth-of-type(2) {
+    display: table;
+    margin: 0 0 13px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: #f3eee2;
+    color: #5f4b2c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.word-entry .meaning,
+.word-entry .translation {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    direction: rtl;
+    text-align: right;
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic",
+                 Tahoma, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 2;
+}
+
+.word-entry .meaning {
+    background: #f0f5f1;
+    border-right: 3px solid var(--secondary);
+}
+
+.word-entry .meaning::before {
+    content: "سنڌي معنيٰ";
+    display: block;
+    margin-bottom: 3px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.word-entry .word-forms {
+    padding: 10px 13px;
+    border-radius: 7px;
+    background: #f5f1e8;
+    color: #51452f;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.word-entry .example {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--secondary);
+    border-radius: 7px;
+    background: #f4f6f4;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.word-entry .translation {
+    background: #fbf6e9;
+    border-right: 3px solid var(--accent);
+}
+
+.word-entry .translation::before {
+    content: "سنڌي ترجمو";
+    display: block;
+    margin-bottom: 3px;
+    color: #8a672e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.search-box input,
+.search-box button {
+    min-height: 48px;
+}
+
+@media (max-width: 768px) {
+    nav {
+        gap: 3px;
+        padding: 9px 6px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 14px;
+    }
+
+    .word-entry {
+        padding: 17px 15px;
+        margin: 17px 0;
+        border-radius: 10px;
+    }
+
+    .word-entry h3 {
+        font-size: 22px;
+    }
+
+    .word-entry .meaning,
+    .word-entry .translation {
+        padding: 10px 12px;
+        font-size: 18px;
+    }
+
+    .word-entry .word-forms,
+    .word-entry .example {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        width: 94%;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .word-entry h3 {
+        font-size: 20px;
+    }
+}
