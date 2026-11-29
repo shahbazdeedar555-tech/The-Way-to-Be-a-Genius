@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "genius-book-v4";
+const CACHE_NAME = "genius-book-v5";
 
 const FILES_TO_CACHE = [
     "/The-Way-to-Be-a-Genius/",
