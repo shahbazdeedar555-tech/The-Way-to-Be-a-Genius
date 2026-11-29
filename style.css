@@ -5,6 +5,8 @@
    Author: Deedar Shahbaz
 ===================================== */
 
+/* 1. COLOUR SYSTEM */
+
 :root {
     --primary: #173f35;
     --secondary: #245c4b;
@@ -14,8 +16,13 @@
     --text: #292929;
     --muted: #686868;
     --border: #e5dfd1;
+    --soft-green: #f0f5f1;
+    --soft-gold: #fbf6e9;
     --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --card-shadow: 0 5px 18px rgba(23, 63, 53, 0.07);
 }
+
+/* 2. GLOBAL SETTINGS */
 
 * {
     margin: 0;
@@ -25,6 +32,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -35,57 +43,82 @@ body {
     color: var(--text);
 }
 
-/* Main Container */
+img {
+    max-width: 100%;
+    height: auto;
+}
 
 .container {
     width: 90%;
     max-width: 1100px;
-    margin: auto;
+    margin: 0 auto;
 }
 
-/* Header */
+/* 3. HEADER */
 
 header {
-    background: var(--primary);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
     color: white;
-    padding: 25px 0;
+    padding: 30px 15px;
     text-align: center;
 }
 
 header h1 {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: bold;
     letter-spacing: 0.5px;
+    line-height: 1.4;
 }
 
 header p {
     color: #e5e5d9;
     font-size: 16px;
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
-/* Navigation */
+/* Website Logo */
+
+.site-logo {
+    display: block;
+    width: 220px;
+    max-width: 85%;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 12px;
+}
+
+/* 4. NAVIGATION */
 
 nav {
-    background: var(--secondary);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px 10px;
     padding: 12px;
-    text-align: center;
+    background: var(--secondary);
 }
 
 nav a {
     display: inline-block;
     color: white;
     text-decoration: none;
-    padding: 7px 14px;
+    padding: 8px 15px;
+    border-radius: 6px;
     font-size: 16px;
-    transition: 0.3s;
+    transition: background 0.25s, color 0.25s;
 }
 
 nav a:hover {
     color: var(--accent);
+    background: rgba(255, 255, 255, 0.08);
 }
 
-/* Main Content */
+/* 5. MAIN CONTENT */
 
 main {
     padding: 35px 0;
@@ -93,21 +126,24 @@ main {
 
 section {
     background: var(--surface);
-    padding: 28px;
+    padding: 30px;
     margin-bottom: 25px;
-    border-radius: 10px;
+    border: 1px solid rgba(229, 223, 209, 0.7);
+    border-radius: 12px;
     box-shadow: var(--shadow);
 }
 
 h2 {
     color: var(--primary);
-    font-size: 26px;
-    margin-bottom: 15px;
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 18px;
 }
 
 h3 {
     color: var(--secondary);
     font-size: 21px;
+    line-height: 1.5;
     margin-bottom: 10px;
 }
 
@@ -115,19 +151,22 @@ p {
     margin-bottom: 15px;
 }
 
-/* Buttons */
+/* 6. BUTTONS AND LINKS */
 
 button,
 .btn {
+    display: inline-block;
     background: var(--primary);
     color: white;
     border: none;
     padding: 11px 22px;
-    border-radius: 6px;
-    font-size: 16px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
     text-decoration: none;
-    transition: 0.3s;
+    transition: background 0.25s, transform 0.2s;
 }
 
 button:hover,
@@ -135,12 +174,26 @@ button:hover,
     background: var(--secondary);
 }
 
-/* Search Box */
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Keyboard Accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* 7. SEARCH BOX */
 
 .search-box {
     width: 100%;
     max-width: 650px;
-    margin: 20px auto;
+    margin: 22px auto;
     display: flex;
     gap: 10px;
 }
@@ -148,58 +201,236 @@ button:hover,
 .search-box input {
     flex: 1;
     min-width: 0;
-    padding: 13px;
+    min-height: 48px;
+    padding: 12px 15px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
     font-size: 16px;
     outline: none;
 }
 
 .search-box input:focus {
     border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(36, 92, 75, 0.10);
 }
 
-/* Dictionary Entries */
+.search-box button {
+    min-height: 48px;
+}
+
+/* 8. DICTIONARY RESULTS */
+
+#results {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Individual Word Card */
 
 .word-entry {
-    padding: 20px;
-    margin: 15px 0;
-    background: #faf9f5;
-    border-left: 4px solid var(--accent);
-    border-radius: 5px;
+    position: relative;
+    overflow-wrap: anywhere;
+    padding: 22px 24px;
+    margin: 22px 0;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fbfaf6
+    );
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.25s, transform 0.25s;
 }
+
+.word-entry:hover {
+    box-shadow: 0 8px 22px rgba(23, 63, 53, 0.11);
+}
+
+/* English Word Heading */
 
 .word-entry h3 {
-    font-size: 23px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 13px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
     color: var(--primary);
+    font-size: 25px;
+    line-height: 1.4;
 }
 
-.word-entry .meaning {
-    color: var(--text);
-    font-size: 17px;
+/* Word Number */
+
+.word-entry .word-number {
+    color: #98743a;
+    font-size: 15px;
+    font-weight: bold;
 }
+
+/* Pronunciation */
 
 .word-entry .pronunciation {
-    color: var(--muted);
-    font-size: 15px;
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #edf3ef;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: bold;
     font-style: italic;
 }
 
-.word-entry .example {
-    margin-top: 10px;
-    padding: 10px;
-    background: #f0eee6;
+/* Part of Speech */
+
+.word-entry > p:nth-of-type(2) {
+    display: table;
+    margin: 0 0 13px;
+    padding: 4px 10px;
     border-radius: 5px;
+    background: #f3eee2;
+    color: #5f4b2c;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-/* Book Content */
+/* General Dictionary Paragraphs */
+
+.word-entry p {
+    margin: 10px 0;
+    line-height: 1.8;
+}
+
+/* Sindhi Meaning and Translation */
+
+.word-entry .meaning,
+.word-entry .translation {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    direction: rtl;
+    text-align: right;
+    font-family:
+        "Noto Naskh Arabic",
+        "Noto Sans Arabic",
+        Tahoma,
+        "Times New Roman",
+        serif;
+    font-size: 19px;
+    line-height: 2;
+}
+
+/* Sindhi Meaning */
+
+.word-entry .meaning {
+    background: var(--soft-green);
+    border-right: 3px solid var(--secondary);
+}
+
+.word-entry .meaning::before {
+    content: "سنڌي معنيٰ";
+    display: block;
+    margin-bottom: 3px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Word Forms */
+
+.word-entry .word-forms {
+    padding: 10px 13px;
+    border-radius: 7px;
+    background: #f5f1e8;
+    color: #51452f;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* English Example */
+
+.word-entry .example {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--secondary);
+    border-radius: 7px;
+    background: #f4f6f4;
+    color: #292929;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Sindhi Translation */
+
+.word-entry .translation {
+    background: var(--soft-gold);
+    border-right: 3px solid var(--accent);
+}
+
+.word-entry .translation::before {
+    content: "سنڌي ترجمو";
+    display: block;
+    margin-bottom: 3px;
+    color: #8a672e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 9. ENGLISH VOICE BUTTONS */
+
+.voice-button,
+.stop-voice-button {
+    display: inline-block;
+    padding: 9px 15px;
+    margin: 6px 4px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.voice-button:hover {
+    background: var(--secondary);
+}
+
+.voice-button:active,
+.stop-voice-button:active {
+    opacity: 0.7;
+    transform: scale(0.97);
+}
+
+.stop-voice-button {
+    background: #a83232;
+    margin-bottom: 15px;
+}
+
+.stop-voice-button:hover {
+    background: #842626;
+}
+
+/* 10. BOOK CONTENT */
 
 .book-content {
+    width: 100%;
     max-width: 850px;
     margin: auto;
-    padding: 25px;
+    padding: 28px;
     background: white;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
 }
 
 .book-content p {
@@ -207,7 +438,7 @@ button:hover,
     line-height: 1.9;
 }
 
-/* Alphabet Navigation */
+/* 11. ALPHABET NAVIGATION */
 
 .alphabet {
     display: flex;
@@ -225,6 +456,7 @@ button:hover,
     text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
+    transition: 0.2s;
 }
 
 .alphabet a:hover {
@@ -232,22 +464,35 @@ button:hover,
     color: white;
 }
 
-/* Footer */
+/* 12. GENERAL LISTS */
+
+section ul,
+section ol {
+    padding-left: 25px;
+    margin: 12px 0 18px;
+}
+
+section li {
+    margin-bottom: 8px;
+}
+
+/* 13. FOOTER */
 
 footer {
     background: var(--primary);
     color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 28px 15px;
     margin-top: 30px;
 }
 
 footer p {
     margin: 5px 0;
     font-size: 15px;
+    color: #e5e5d9;
 }
 
-/* Responsive Design */
+/* 14. MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
@@ -255,285 +500,18 @@ footer p {
         font-size: 16px;
     }
 
-    header h1 {
-        font-size: 25px;
+    header {
+        padding: 23px 12px;
     }
 
-    nav a {
-        padding: 6px 9px;
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
         font-size: 14px;
     }
 
-    section {
-        padding: 20px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-    .search-box {
-        flex-direction: column;
-    }
-
-    .search-box button {
-        width: 100%;
-    }
-
-    .book-content {
-        padding: 18px;
-    }
-
-    .book-content p {
-        font-size: 17px;
-    }
-}
-
-
-
-/* =====================================
-   DICTIONARY READING IMPROVEMENTS
-===================================== */
-
-#results {
-    margin-top: 25px;
-}
-
-.word-entry {
-    padding: 22px;
-    margin: 20px 0;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--accent);
-    border-radius: 9px;
-    box-shadow: var(--shadow);
-}
-
-.word-entry h3 {
-    font-size: 25px;
-    color: var(--primary);
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-}
-
-.word-entry p {
-    margin: 10px 0;
-    line-height: 1.9;
-}
-
-.word-entry .meaning,
-.word-entry .translation {
-    direction: rtl;
-    text-align: right;
-    font-size: 19px;
-    line-height: 2;
-    font-family: "Noto Naskh Arabic", "Noto Sans Arabic",
-                 "Times New Roman", serif;
-}
-
-.word-entry .meaning {
-    background: #f8f5ed;
-    padding: 10px 14px;
-    border-radius: 6px;
-}
-
-.word-entry .word-forms {
-    color: var(--secondary);
-    background: #f1f5f1;
-    padding: 9px 12px;
-    border-radius: 6px;
-}
-
-.word-entry .example {
-    background: #f0eee6;
-    padding: 12px;
-    border-left: 3px solid var(--secondary);
-    border-radius: 6px;
-}
-
-.word-entry .translation {
-    background: #faf7ef;
-    padding: 10px 14px;
-    border-radius: 6px;
-}
-
-/* Mobile dictionary layout */
-
-@media (max-width: 768px) {
-
-    .word-entry {
-        padding: 16px;
-        margin: 16px 0;
-    }
-
-    .word-entry h3 {
-        font-size: 23px;
-    }
-
-    .word-entry .meaning,
-    .word-entry .translation {
-        font-size: 18px;
-    }
-}
-
-/* Colourful Website Logo */
-.site-logo {
-    display: block;
-    width: 220px;
-    max-width: 85%;
-    height: auto;
-    margin: 15px auto;
-    border-radius: 12px;
-}
-
-
-/* =====================================
-   REFINED DICTIONARY DISPLAY
-   THE WAY TO BE A GENIUS
-===================================== */
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 10px;
-}
-
-nav a {
-    border-radius: 6px;
-}
-
-nav a:focus-visible,
-button:focus-visible,
-.search-box input:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
-#results {
-    width: 100%;
-    margin-top: 25px;
-}
-
-.word-entry {
-    position: relative;
-    overflow-wrap: anywhere;
-    padding: 22px 24px;
-    margin: 22px 0;
-    border: 1px solid #e8e1d3;
-    border-left: 5px solid var(--accent);
-    border-radius: 12px;
-    background: linear-gradient(145deg, #ffffff, #fbfaf6);
-    box-shadow: 0 5px 18px rgba(23, 63, 53, 0.07);
-}
-
-.word-entry h3 {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 13px;
-    padding-bottom: 11px;
-    border-bottom: 1px solid var(--border);
-    font-size: 25px;
-    line-height: 1.4;
-}
-
-.word-entry .word-number {
-    color: #98743a;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.word-entry .pronunciation {
-    display: inline-block;
-    margin: 0 0 10px;
-    padding: 5px 11px;
-    border-radius: 20px;
-    background: #edf3ef;
-    color: #245c4b;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.word-entry > p:nth-of-type(2) {
-    display: table;
-    margin: 0 0 13px;
-    padding: 4px 10px;
-    border-radius: 5px;
-    background: #f3eee2;
-    color: #5f4b2c;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.word-entry .meaning,
-.word-entry .translation {
-    margin: 12px 0;
-    padding: 12px 15px;
-    border-radius: 8px;
-    direction: rtl;
-    text-align: right;
-    font-family: "Noto Naskh Arabic", "Noto Sans Arabic",
-                 Tahoma, "Times New Roman", serif;
-    font-size: 19px;
-    line-height: 2;
-}
-
-.word-entry .meaning {
-    background: #f0f5f1;
-    border-right: 3px solid var(--secondary);
-}
-
-.word-entry .meaning::before {
-    content: "سنڌي معنيٰ";
-    display: block;
-    margin-bottom: 3px;
-    color: var(--secondary);
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.word-entry .word-forms {
-    padding: 10px 13px;
-    border-radius: 7px;
-    background: #f5f1e8;
-    color: #51452f;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.word-entry .example {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-left: 3px solid var(--secondary);
-    border-radius: 7px;
-    background: #f4f6f4;
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-.word-entry .translation {
-    background: #fbf6e9;
-    border-right: 3px solid var(--accent);
-}
-
-.word-entry .translation::before {
-    content: "سنڌي ترجمو";
-    display: block;
-    margin-bottom: 3px;
-    color: #8a672e;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.search-box input,
-.search-box button {
-    min-height: 48px;
-}
-
-@media (max-width: 768px) {
     nav {
         gap: 3px;
         padding: 9px 6px;
@@ -542,6 +520,31 @@ button:focus-visible,
     nav a {
         padding: 7px 9px;
         font-size: 14px;
+    }
+
+    main {
+        padding: 22px 0;
+    }
+
+    section {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
     }
 
     .word-entry {
@@ -564,46 +567,69 @@ button:focus-visible,
     .word-entry .example {
         font-size: 15px;
     }
+
+    .voice-button,
+    .stop-voice-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .book-content {
+        padding: 18px;
+    }
+
+    .book-content p {
+        font-size: 17px;
+    }
 }
 
+/* 15. SMALL MOBILE SCREENS */
+
 @media (max-width: 380px) {
+
     .container {
         width: 94%;
+    }
+
+    header h1 {
+        font-size: 23px;
     }
 
     section {
         padding: 16px;
     }
 
+    nav a {
+        padding: 6px 7px;
+        font-size: 13px;
+    }
+
+    .word-entry {
+        padding: 14px 12px;
+    }
+
     .word-entry h3 {
         font-size: 20px;
     }
+
+    .word-entry .meaning,
+    .word-entry .translation {
+        font-size: 17px;
+    }
 }
 
+/* 16. REDUCED MOTION ACCESSIBILITY */
 
-/* English Voice Buttons */
+@media (prefers-reduced-motion: reduce) {
 
-.voice-button,
-.stop-voice-button {
-    padding: 9px 15px;
-    margin: 6px 4px;
-    border: none;
-    border-radius: 8px;
-    background: #173f35;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
-
-.voice-button:active,
-.stop-voice-button:active {
-    opacity: 0.7;
-}
-
-.stop-voice-button {
-    background: #a83232;
-    margin-bottom: 15px;
-}
-
-
