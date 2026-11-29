@@ -579,3 +579,31 @@ button:focus-visible,
         font-size: 20px;
     }
 }
+
+
+/* English Voice Buttons */
+
+.voice-button,
+.stop-voice-button {
+    padding: 9px 15px;
+    margin: 6px 4px;
+    border: none;
+    border-radius: 8px;
+    background: #173f35;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voice-button:active,
+.stop-voice-button:active {
+    opacity: 0.7;
+}
+
+.stop-voice-button {
+    background: #a83232;
+    margin-bottom: 15px;
+}
+
+
